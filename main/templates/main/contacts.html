@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static "deps/css/my_footer_css.css"%}">
+{% endblock css %}
+
+{% block modal_cart %}
+    {% include "includes/cart_button.html" %}
+{% endblock modal_cart %}
+
+{% block content %}
+    <div class="mt-5 pt-5 bg-white custom-shadow rounded">
+        <h2 class="m-2"><strong>Contacts</strong></h2>
+        <ul class="list-unstyled m-2">
+            <li class="mb-2">
+                <strong>Phone:</strong>
+                <a href="tel:+{{ contacts.phone_digits }}">{{ contacts.phone }}</a>
+            </li>
+            <li class="mb-2">
+                <strong>Email:</strong>
+                <a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>
+            </li>
+        </ul>
+
+        <div class="d-flex flex-wrap gap-2 m-2">
+            <a class="btn btn-outline-primary" href="https://t.me/{{ contacts.telegram }}" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-outline-danger" href="https://instagram.com/{{ contacts.instagram }}" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-outline-secondary" href="viber://chat?number=%2B{{ contacts.phone_digits }}">Viber</a>
+            <a class="btn btn-outline-success" href="https://wa.me/{{ contacts.phone_digits }}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+
+        <div class="m-2 pb-3">
+            <p class="mb-2 mt-3"><strong>Address:</strong> {{ contacts.address }}</p>
+            <button class="btn btn-dark" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#map"
+                    aria-expanded="false" aria-controls="map">
+                Show on map
+            </button>
+
+            <div class="collapse mt-3" id="map">
+                <div class="ratio ratio-16x9">
+                    <iframe
+                        data-src="https://maps.google.com/maps?q=Kyiv,+Ukraine&z=12&output=embed"
+                        title="Our location on Google Maps"
+                        style="border:0;"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load the map only when the user opens it, so Google isn't contacted on every visit
+        document.getElementById("map").addEventListener("show.bs.collapse", function () {
+            const iframe = this.querySelector("iframe");
+            if (!iframe.src) iframe.src = iframe.dataset.src;
+        });
+    </script>
+{% endblock content %}
+
+{% block footer %}
+    <footer class="py-4 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">HOME</p>
+        </div>
+    </footer>
+{% endblock footer %}

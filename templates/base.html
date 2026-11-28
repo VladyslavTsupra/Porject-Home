@@ -59,7 +59,7 @@
                                         My profile
                                     </a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item  text-white" href="{% url "main:profile_cart" %}">Cart</a></li>
+                                        <li><a class="dropdown-item  text-white" href="{% url "user:users_cart" %}">Cart</a></li>
                                         <li><a class="dropdown-item  text-white" href="{% url "user:profile" %}">Account</a>
                                         </li>
                                         {% if user.is_admin or user.is_staff %}

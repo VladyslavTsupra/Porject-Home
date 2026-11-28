@@ -50,14 +50,40 @@ class AboutView(PageCacheMixin, TemplateView):
         return context
 
 
-# View for pages that are not ready yet; shows the 404 page for them.
-class PageNotFoundView(TemplateView):
-    template_name = "404.html"
-    extra_context = {"title": NOT_FOUND_TITLE}
+# Delivery and payment page view.
+class DeliveryView(TemplateView):
+    template_name = "main/delivery.html"
+    extra_context = {
+        "title": "Home - Delivery and payment",
+        "delivery_methods": [
+            {"name": "Nova Poshta", "text": "To a branch or a parcel locker."},
+            {"name": "Courier delivery", "text": "Right to your door."},
+            {"name": "Pickup", "text": "From our store or warehouse."},
+            {"name": "Large furniture delivery", "text": "On separate terms."},
+        ],
+        # Same options as in the checkout form (orders/forms.py)
+        "payment_methods": [
+            {"name": "Pay by card", "text": "Online, when placing the order."},
+            {"name": "Cash or card on receipt", "text": "Pay when you get the order."},
+        ],
+    }
 
-    # Returns the 404 page with the matching HTTP status.
-    def get(self, request, *args, **kwargs):
-        return self.render_to_response(self.get_context_data(**kwargs), status=404)
+
+# Contacts page view.
+class ContactsView(TemplateView):
+    template_name = "main/contacts.html"
+    # TODO: replace the placeholder contacts with the real ones
+    extra_context = {
+        "title": "Home - Contacts",
+        "contacts": {
+            "address": "Kyiv, Ukraine",
+            "phone": "+380 00 000 00 00",  # shown on the page
+            "phone_digits": "380000000000",  # same number, digits only (for links)
+            "email": "info@example.com",
+            "telegram": "your_telegram",  # username without @
+            "instagram": "your_instagram",  # username without @
+        },
+    }
 
 
 # 404 handler for all unknown URLs when DEBUG = False.

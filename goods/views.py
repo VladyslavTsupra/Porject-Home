@@ -1,4 +1,4 @@
-
+from django.shortcuts import get_object_or_404
 
 from django.http import Http404
 from django.views.generic import DetailView, ListView
@@ -56,8 +56,7 @@ class ProductView(DetailView):
     
     # Returns the product by the slug from the URL.
     def get_object(self, queryset = None):
-        product = Products.objects.get(slug=self.kwargs.get(self.slug_url_kwarg))
-        return product 
+        return get_object_or_404(Products, slug=self.kwargs.get(self.slug_url_kwarg)) 
     
     # Adds the product name to the context as the title.
     def get_context_data(self, **kwargs):
