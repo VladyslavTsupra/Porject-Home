@@ -1,0 +1,242 @@
+/* Styles for the user profile page */
+
+.profile-page {
+  margin-bottom: 2rem;
+}
+
+.profile-card {
+  background: #fff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.profile-card-body {
+  padding: 1.5rem;
+}
+
+.profile-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #343a40;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #343a40;
+}
+
+/* ---------- Header with avatar ---------- */
+
+.profile-cover {
+  height: 110px;
+  background: linear-gradient(135deg, #212529 0%, #495057 100%);
+}
+
+.profile-avatar {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: -65px auto 0;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  background: #fff;
+}
+
+/* Round "camera" button that opens the file picker */
+.profile-avatar-edit {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #212529;
+  border: 3px solid #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.profile-avatar-edit:hover {
+  background: #495057;
+  transform: scale(1.08);
+}
+
+.profile-avatar-edit svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff;
+}
+
+.profile-name {
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.profile-name h4 {
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+
+.profile-name .profile-username {
+  color: #6c757d;
+}
+
+.profile-file-name {
+  display: block;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+  min-height: 1.25rem;
+}
+
+/* ---------- Form ---------- */
+
+.profile-form .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6c757d;
+  margin-bottom: 0.3rem;
+}
+
+.profile-form .form-control {
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background: #f8f9fa;
+}
+
+.profile-form .form-control:focus {
+  background: #fff;
+  border-color: #343a40;
+  box-shadow: 0 0 0 0.2rem rgba(52, 58, 64, 0.15);
+}
+
+.profile-form .btn-save {
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+/* ---------- Cart ---------- */
+
+.profile-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.25rem 0.65rem;
+  border-radius: 1rem;
+  background: #212529;
+  color: #fff;
+}
+
+/* ---------- Orders ---------- */
+
+.orders-accordion .accordion-item {
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.orders-accordion .accordion-button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  background: #f8f9fa;
+  color: #212529;
+  box-shadow: none;
+}
+
+.orders-accordion .accordion-button:not(.collapsed) {
+  background: #212529;
+  color: #fff;
+}
+
+.orders-accordion .accordion-button:not(.collapsed)::after {
+  filter: invert(1);
+}
+
+.order-number {
+  font-weight: 700;
+}
+
+.order-date {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.order-total {
+  margin-left: auto;
+  margin-right: 0.75rem;
+  font-weight: 700;
+}
+
+/* Status badge; color depends on the status text */
+.order-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 1rem;
+  background: #6c757d;
+  color: #fff;
+}
+
+.order-status.status-processing { background: #ffc107; color: #212529; }
+.order-status.status-shipped,
+.order-status.status-on-the-way { background: #0d6efd; }
+.order-status.status-delivered,
+.order-status.status-completed,
+.order-status.status-received { background: #198754; }
+.order-status.status-cancelled,
+.order-status.status-canceled { background: #dc3545; }
+
+.order-table {
+  margin-bottom: 0;
+}
+
+.order-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6c757d;
+}
+
+.order-table a {
+  color: #212529;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.order-table a:hover {
+  text-decoration: underline;
+}
+
+/* Empty state when there are no orders */
+.orders-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #6c757d;
+}
+
+.orders-empty p {
+  margin-bottom: 1rem;
+}
