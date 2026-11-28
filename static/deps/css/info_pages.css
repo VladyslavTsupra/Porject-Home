@@ -1,0 +1,169 @@
+/* Styles for the Delivery and Contacts pages */
+
+.info-page {
+  padding: 2rem 1.5rem;
+  margin-bottom: 90px; /* room for the fixed footer */
+}
+
+.info-page h2 {
+  margin-bottom: 0.25rem;
+}
+
+.info-page .lead-text {
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+}
+
+.info-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #343a40;
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #343a40;
+}
+
+/* Cards for delivery / payment methods and contact details */
+.info-card {
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid #e9ecef;
+  border-left: 4px solid #343a40;
+  border-radius: 0.5rem;
+  background: #f8f9fa;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.info-card h5 {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: #495057;
+}
+
+.info-card a {
+  color: #212529;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.info-card a:hover {
+  text-decoration: underline;
+}
+
+/* Number badge in the corner of a delivery card */
+.info-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: #343a40;
+  color: #fff;
+  font-weight: 700;
+}
+
+.info-card .info-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+/* Messenger buttons in brand colors.
+   Colors go through Bootstrap's --bs-btn-* variables: .btn:hover in Bootstrap
+   is more specific than a plain class, so setting `background` directly
+   gets replaced by a transparent hover background. */
+.btn-messenger {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+  --bs-btn-border-width: 0;
+  font-weight: 600;
+  padding: 0.5rem 1.25rem;
+  border-radius: 2rem;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.btn-messenger:hover {
+  filter: brightness(0.92);
+  transform: translateY(-2px);
+}
+
+.btn-telegram {
+  --bs-btn-bg: #229ed9;
+  --bs-btn-hover-bg: #229ed9;
+  --bs-btn-active-bg: #1c87ba;
+}
+
+.btn-viber {
+  --bs-btn-bg: #7360f2;
+  --bs-btn-hover-bg: #7360f2;
+  --bs-btn-active-bg: #5e4bd6;
+}
+
+.btn-whatsapp {
+  --bs-btn-bg: #25d366;
+  --bs-btn-hover-bg: #25d366;
+  --bs-btn-active-bg: #1fb457;
+}
+
+.btn-instagram {
+  background-image: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+/* Map: Google Maps embed in a styled frame */
+.map-frame {
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #f8f9fa;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  animation: map-fade-in 0.4s ease;
+}
+
+.map-frame-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: #212529;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Small red dot like a map pin */
+.map-frame-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.35);
+}
+
+.map-frame iframe {
+  border: 0;
+  /* Gray placeholder while the map is loading */
+  background: repeating-linear-gradient(45deg, #f1f3f5, #f1f3f5 10px, #e9ecef 10px, #e9ecef 20px);
+}
+
+@keyframes map-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

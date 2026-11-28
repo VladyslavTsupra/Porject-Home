@@ -3,6 +3,7 @@
 
 {% block css %}
     <link rel="stylesheet" href="{% static "deps/css/my_footer_css.css"%}">
+    <link rel="stylesheet" href="{% static "deps/css/info_pages.css"%}">
 {% endblock css %}
 
 {% block modal_cart %}
@@ -10,26 +11,34 @@
 {% endblock modal_cart %}
 
 {% block content %}
-    <div class="mt-5 pt-5 bg-white custom-shadow rounded">
-        <h2 class="m-2"><strong>Delivery and payment</strong></h2>
+    <div class="mt-5 bg-white custom-shadow rounded info-page">
+        <h2><strong>Delivery and payment</strong></h2>
+        <p class="lead-text">Choose the way to get your order and pay for it that suits you best.</p>
 
-        <h4 class="m-2 mt-4">Delivery</h4>
-        <ul class="list-group list-group-flush m-2">
+        <h4 class="info-section-title">Delivery</h4>
+        <div class="row row-cols-1 row-cols-md-2 g-3">
             {% for method in delivery_methods %}
-                <li class="list-group-item">
-                    <strong>{{ method.name }}</strong> — {{ method.text }}
-                </li>
+                <div class="col">
+                    <div class="info-card">
+                        <span class="info-number">{{ forloop.counter }}</span>
+                        <h5>{{ method.name }}</h5>
+                        <p>{{ method.text }}</p>
+                    </div>
+                </div>
             {% endfor %}
-        </ul>
+        </div>
 
-        <h4 class="m-2 mt-4">Payment</h4>
-        <ul class="list-group list-group-flush m-2 pb-3">
+        <h4 class="info-section-title">Payment</h4>
+        <div class="row row-cols-1 row-cols-md-2 g-3">
             {% for method in payment_methods %}
-                <li class="list-group-item">
-                    <strong>{{ method.name }}</strong> — {{ method.text }}
-                </li>
+                <div class="col">
+                    <div class="info-card">
+                        <h5>{{ method.name }}</h5>
+                        <p>{{ method.text }}</p>
+                    </div>
+                </div>
             {% endfor %}
-        </ul>
+        </div>
     </div>
 {% endblock content %}
 
